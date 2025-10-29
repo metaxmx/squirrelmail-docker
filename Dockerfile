@@ -1,9 +1,12 @@
+# Use official PHP7.4 image with Apache. Note that PHP7.4 is deprecated, don't use it in production.
+# The only reason to use this image is that Squirrelmail only lists support for PHP7 on their website.
 FROM php:7.4-apache
-# Original maintainer was : Christian Simon <simon@illucit.com>
+
+# Original maintainer: Christian Simon <simon@illucit.com> https://github.com/metaxmx
 LABEL maintainer="Théo Gaillard <theo.gayar@gmail.com>"
 
-# Set Squirrelmail version to lts
-# latest would be 1.5.2 as of October 29th, 2025
+# Set Squirrelmail version to LTS release.
+# Latest would be 1.5.2 as of October 29th, 2025
 ENV SQUIRRELMAIL_VERSION=1.4.22
 
 ENV SQUIRRELMAIL_URL "https://sourceforge.net/projects/squirrelmail/files/stable/${SQUIRRELMAIL_VERSION}/squirrelmail-webmail-${SQUIRRELMAIL_VERSION}.tar.gz/download?use_mirror=heanet"
@@ -42,7 +45,7 @@ RUN echo 'register_globals = Off' > /usr/local/etc/php/conf.d/squirrelmail.ini \
 # Install Squirrelmail
 RUN cd /var/www/html \
   && wget "${SQUIRRELMAIL_URL}" -O squirrelmail-webmail-${SQUIRRELMAIL_VERSION}.tar.gz \
-  && tar -xvzf squirrelmail-webmail-${SQUIRRELMAIL_VERSION}.tar.gz --strip-components=1 \
+  && tar -zxvf squirrelmail-webmail-${SQUIRRELMAIL_VERSION}.tar.gz --strip-components=1 \
   && rm squirrelmail-webmail-${SQUIRRELMAIL_VERSION}.tar.gz \
   && chown -R www-data:www-data .
 
