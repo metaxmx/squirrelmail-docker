@@ -12,25 +12,25 @@ ENV SQUIRRELMAIL_URL "https://sourceforge.net/projects/squirrelmail/files/stable
 RUN apt-get update \
   && apt-get upgrade -y \
   && apt-get install -y --no-install-recommends \
-    libcurl4-gnutls-dev \
-    libpng-dev \
-    libssl-dev \
-    libc-client2007e-dev \
-    libkrb5-dev \
-    unzip \
-    cron \
-    re2c \
-    #python is now deprecated, using python3 instead
-    python3 \
-    tree \
-    libjpeg-dev \
-    libpng-dev \
-    wget \
+  libcurl4-gnutls-dev \
+  libpng-dev \
+  libssl-dev \
+  libc-client2007e-dev \
+  libkrb5-dev \
+  unzip \
+  cron \
+  re2c \
+  #python is now deprecated, using python3 instead
+  python3 \
+  tree \
+  libjpeg-dev \
+  libpng-dev \
+  wget \
   # && apt-get install -y libcurl4-gnutls-dev libpng-dev libssl-dev libc-client2007e-dev libkrb5-dev unzip cron re2c python tree libjpeg-dev libpng-dev wget \
   && docker-php-ext-configure imap --with-imap-ssl --with-kerberos \
   && docker-php-ext-configure gd --with-png-dir=/usr --with-jpeg-dir=/usr \
   && docker-php-ext-install mysqli curl gd zip mbstring imap iconv \
-  && rm -rf /var/lib/apt/lists/* \
+  && rm -rf /var/lib/apt/lists/* 
 
 # Configure PHP 
 RUN echo 'register_globals = Off' > /usr/local/etc/php/conf.d/squirrelmail.ini \
